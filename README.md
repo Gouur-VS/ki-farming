@@ -1,16 +1,86 @@
-# React + Vite
+*Ki Farming — Aplicación web para registrar entrenamientos y progreso físico.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+El proyecto Ki Farming consiste en el desarrollo de un software web que permita a los
+usuarios realizar registros de rutinas de entrenamiento, desde los ejercicios realizados, hasta la
+cantidad de repeticiones y las cargas de peso utilizadas para los mismos. De esta forma poder
+llevar un seguimiento de su progreso físico con el correr del tiempo.
 
-Currently, two official plugins are available:
+Además de ofrecer herramientas que permitan visualizar las estadísticas conseguidas
+de los periódicos registros, establecer objetivos a futuro para poder marcar dicha profesión en
+los registros y consultar los anteriores entrenamientos realizados. Con estas características, lo
+que busca Ki Farming es facilitar la organización de los entrenamientos y el progreso físico
+conseguido mediante un sistema de información intuitivo y accesible desde cualquier
+dispositivo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+*Objetivo General
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El objetivo general del proyecto es desarrollar una aplicación web multiplataforma que
+permita el registro, consulta y análisis del progreso físico y lo entrenamientos personales,
+ofreciendo una experiencia simplificada, eficiente y adaptada para todo tipo de necesidad que
+posea el usuario.
 
-## Expanding the ESLint configuration
+*Objetivos Específicos
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Permitir el registro de ejercicios, series, repeticiones y cargas utilizadas en cada
+entrenamiento.
+2. Facilitar el seguimiento del progreso físico mediante estadísticas e información
+visual.
+3. Ofrecer una interfaz clara, amigable y que se adapte a diferentes dispositivos.
+4. Garantizar la seguridad en los datos cargados y su disponibilidad. 
+
+---
+
+*Despliegue
+
+La aplicación se encuentra publicada online en Vercel:
+
+https://ki-farming.vercel.app
+
+---
+
+*Tecnologías Utilizadas
+
+Tecnología y su uso
+React: Construcción del frontend y la interfaz de usuario.
+React Router: Navegación interna y protección de rutas.
+Firebase Authentication: Registro e inicio de sesión.
+Firestore Database: Almacenamiento de entrenamientos.
+TailwindCSS: Estilo moderno, limpio y responsivo para multiplataformas.
+Framer Motion: Animaciones fluidas y atractivas.
+SweetAlert2: Alertas y confirmaciones.
+Vercel: Despliegue y hosting del proyecto.
+
+---
+
+*Instalación y ejecución de manera local
+
+git clone https://github.com/Gouur-VS/ki-farming.git
+cd ki-farming
+npm install
+npm run dev
+
+---
+
+*Autenticación 
+
+Firebase Authentication
+-Registro de email y contraseña.
+-Login con email y contraseña.
+-Protección de rutas (solo usuarios autenticados pueden acceder)
+
+---
+
+*Autor
+
+Valentin Salvagiotto
+Mail de contacto: valentinsalvagiotto09@gmail.com
+
+---
+
+*Futuras mejoras
+
+-Modulo de progreso con gráficos interactivos.
+-Modulo de objetivos para poder establecer sobrecarga progresiva.
+-Modulo de ayudas para almacenar guías y videos instructivos.
