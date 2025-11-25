@@ -1,4 +1,3 @@
-// src/components/Navbar.jsx
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getAuth, signOut } from "firebase/auth";
@@ -37,7 +36,7 @@ export default function Navbar() {
     }
   };
 
-  // Cierra el menú si se hace click afuera
+  /*Cierra el menú si se hace click afuera*/
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {

@@ -14,7 +14,7 @@ export default function Login() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
 
-      //Alerta de éxito
+      /*Alerta de éxito*/
       await Swal.fire({
         icon: "success",
         title: "Inicio de sesión exitoso",
@@ -27,7 +27,7 @@ export default function Login() {
     } catch (error) {
       console.error("Error al iniciar sesión:", error);
 
-      //Errores
+      /*Errores*/
       if (error.code === "auth/invalid-credential" || error.code === "auth/wrong-password") {
         Swal.fire("❌ Credenciales incorrectas", "Verifica tu correo y contraseña.", "error");
       } else if (error.code === "auth/user-not-found") {

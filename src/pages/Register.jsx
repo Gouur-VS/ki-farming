@@ -14,7 +14,7 @@ export default function Register() {
     try {
       await createUserWithEmailAndPassword(auth, email, password);
 
-      //Alerta de exito
+      /*Alerta de exito*/
       await Swal.fire({
         icon: "success",
         title: "Cuenta creada",
@@ -27,7 +27,7 @@ export default function Register() {
     } catch (error) {
       console.error("Error al registrarse:", error);
 
-      //Errores al ingresar
+      /*Errores al ingresar*/
       if (error.code === "auth/email-already-in-use") {
         Swal.fire("⚠️ Correo en uso", "Ya existe una cuenta registrada con este correo.", "warning");
       } else if (error.code === "auth/invalid-email") {

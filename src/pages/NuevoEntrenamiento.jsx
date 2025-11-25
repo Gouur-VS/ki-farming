@@ -28,13 +28,13 @@ export default function NuevoEntrenamiento() {
   ]);
   const [loading, setLoading] = useState(true);
 
-  //Cargar entrenamiento existente
+  /*Cargar entrenamiento existente*/
   useEffect(() => {
     if (entrenamientoExistente) {
       setIsEditing(true);
       setEntrenamientoId(entrenamientoExistente.id);
 
-      //Manejar fecha (Timestamp, string o Date)
+      /*Manejar fecha (Timestamp, string o Date)*/
       let fechaFormateada = "";
       const f = entrenamientoExistente.fecha;
 
@@ -57,13 +57,13 @@ export default function NuevoEntrenamiento() {
       ]);
       setLoading(false);
     } else {
-      //Nuevo entrenamiento
+      /*Nuevo entrenamiento*/
       setLoading(false);
       setIsEditing(false);
     }
   }, [entrenamientoExistente]);
 
-  //Añadir ejercicio
+  /*Añadir ejercicio*/
   const handleAddEjercicio = () => {
     setEjercicios((prev) => [
       ...prev,
@@ -71,14 +71,14 @@ export default function NuevoEntrenamiento() {
     ]);
   };
 
-  //Añadir serie
+  /*Añadir serie*/
   const handleAddSerie = (idx) => {
     const nuevos = [...ejercicios];
     nuevos[idx].series.push({ reps: "", peso: "" });
     setEjercicios(nuevos);
   };
 
-  //Cambiar datos
+  /*Cambiar datos*/
   const handleChange = (index, serieIndex, field, value) => {
     const nuevos = JSON.parse(JSON.stringify(ejercicios));
     if (serieIndex === null) {
@@ -89,12 +89,12 @@ export default function NuevoEntrenamiento() {
     setEjercicios(nuevos);
   };
 
-  //Eliminar ejercicio
+  /*Eliminar ejercicio*/
   const handleEliminarEjercicio = (index) => {
     setEjercicios((prev) => prev.filter((_, i) => i !== index));
   };
 
-  //Generar nombre automático para entrenamiento sin nombre
+  /*Generar nombre automático para entrenamiento sin nombre*/
   const generarNombreSecuencial = async (userId) => {
     try {
       const q = collection(db, "entrenamientos");
@@ -109,7 +109,7 @@ export default function NuevoEntrenamiento() {
     }
   };
 
-  //Guardar o actualizar entrenamiento
+  /*Guardar o actualizar entrenamiento*/
   const handleGuardar = async () => {
     const user = auth.currentUser;
     if (!user) {
@@ -122,7 +122,7 @@ export default function NuevoEntrenamiento() {
       return;
     }
 
-    //Validar ejercicios
+    /*Validar ejercicios*/
     const ejerciciosValidos = ejercicios
       .map((e) => ({
         nombre: (e.nombre || "").trim(),
@@ -171,7 +171,7 @@ export default function NuevoEntrenamiento() {
     }
   };
 
-  //Cancelar lleva al inicio
+  /*Cancelar lleva al inicio*/
   const handleCancelar = () => navigate("/welcome");
 
   if (loading) {
@@ -182,7 +182,7 @@ export default function NuevoEntrenamiento() {
     );
   }
 
-  //Render
+  /*Render*/
 return (
   <div className="min-h-screen flex flex-col items-center justify-start px-4 py-24 text-gray-800 dark:text-gray-200 bg-gray-50 dark:bg-gray-900 transition-all duration-500">
     {/*Título*/}

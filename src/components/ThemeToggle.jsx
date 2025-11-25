@@ -3,12 +3,12 @@ import { Sun, Moon } from "lucide-react";
 
 export default function ThemeToggle() {
   const [darkMode, setDarkMode] = useState(() => {
-    //Lee el tema guardado del localStorage
+  /*Lee el tema guardado del localStorage*/
     const savedTheme = localStorage.getItem("theme");
     return savedTheme === "dark";
   });
 
-  //Aplica el tema cuando cambia el estado o al cargar la app
+  /*Aplica el tema cuando cambia el estado o al cargar la app*/
   useEffect(() => {
     const root = window.document.documentElement;
     if (darkMode) {
